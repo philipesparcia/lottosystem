@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LottoSys Pro</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f2f5;color:#1a1a2e;min-height:100vh;font-size:14px}
+:root{
+  --primary:#2563eb;--primary-light:#eff6ff;--primary-dark:#1d4ed8;
+  --success:#16a34a;--success-light:#f0fdf4;
+  --warning:#d97706;--warning-light:#fffbeb;
+  --danger:#dc2626;--danger-light:#fef2f2;
+  --purple:#7c3aed;--purple-light:#f5f3ff;
+  --teal:#0d9488;--teal-light:#f0fdfa;
+  --gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;
+  --gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;
+  --gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;
+  --sidebar:240px;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.06);
+  --shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 15px rgba(0,0,0,.1),0 4px 6px rgba(0,0,0,.05);
+  --radius:10px;--radius-sm:6px;--radius-lg:14px;
+}
+.app{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:#fff;border-right:1px solid var(--gray-200);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100;box-shadow:var(--shadow-md)}
+.sidebar-logo{padding:18px 16px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#2563eb,#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(37,99,235,.35)}
+.logo-text{font-weight:800;font-size:15px;color:var(--gray-900);letter-spacing:-.3px}
+.logo-sub{font-size:10px;color:var(--gray-400);letter-spacing:.3px;margin-top:1px}
+.sidebar-user{padding:12px 14px;margin:10px 10px 4px;background:var(--gray-50);border-radius:var(--radius);border:1px solid var(--gray-200)}
+.sidebar-user-name{font-weight:600;font-size:13px;color:var(--gray-800);margin-bottom:3px}
+.role-badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;display:inline-block}
+.role-admin{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe}
+.role-coord{background:#f5f3ff;color:#7c3aed;border:1px solid #ddd6fe}
+.role-teller{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0}
+.sidebar-nav{flex:1;padding:6px 10px}
+.nav-section{padding:8px 6px 4px;font-size:10px;font-weight:700;color:var(--gray-400);letter-spacing:.8px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;cursor:pointer;color:var(--gray-600);transition:all .15s;border-radius:var(--radius-sm);font-size:13px;font-weight:500;margin-bottom:1px}
+.nav-item:hover{background:var(--gray-100);color:var(--gray-900)}
+.nav-item.active{background:var(--primary-light);color:var(--primary);font-weight:600}
+.nav-item.active svg{color:var(--primary)}
+.nav-item svg{width:16px;height:16px;flex-shrink:0}
+.sidebar-footer{padding:12px 10px;border-top:1px solid var(--gray-100)}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:#fff;border-bottom:1px solid var(--gray-200);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm)}
+.topbar-title{font-size:16px;font-weight:700;color:var(--gray-900)}
+.content{flex:1;padding:20px 24px;overflow-y:auto}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:700;color:var(--gray-800)}
+
+/* ── GRIDS ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* ── STAT CARDS ── */
+.stat-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:18px 20px;box-shadow:var(--shadow)}
+.stat-card .stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.stat-val{font-size:26px;font-weight:800;color:var(--gray-900);letter-spacing:-.5px;line-height:1}
+.stat-change{font-size:11px;color:var(--gray-400);margin-top:4px}
+.stat-label{font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-top:2px}
+
+/* ── SUMMARY CARDS (screenshot style) ── */
+.summary-grand{background:linear-gradient(135deg,#0d9488,#0f766e);border-radius:var(--radius-lg);padding:18px 20px;margin-bottom:12px;color:#fff;box-shadow:0 4px 15px rgba(13,148,136,.3)}
+.summary-grand-title{font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px;opacity:.9}
+.summary-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.summary-col-label{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;opacity:.75;margin-bottom:3px;text-align:center}
+.summary-col-val{font-size:22px;font-weight:800;text-align:center;letter-spacing:-.5px}
+.summary-col-val.grand{font-size:26px}
+.summary-game-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:8px;box-shadow:var(--shadow)}
+.summary-game-title{font-size:14px;font-weight:700;color:var(--gray-800);margin-bottom:12px}
+.summary-game-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sgc-label{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gray-400);margin-bottom:3px;text-align:center}
+.sgc-val{font-size:20px;font-weight:800;text-align:center;letter-spacing:-.3px}
+.sgc-val.bet{color:var(--gray-800)}
+.sgc-val.hits{color:var(--danger)}
+.sgc-val.kabig{color:var(--teal)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .15s;white-space:nowrap;line-height:1}
+.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#15803d}
+.btn-warning{background:var(--warning);color:#fff}
+.btn-warning:hover{background:#b45309}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.btn-ghost{background:transparent;color:var(--gray-600);border:1px solid var(--gray-200)}
+.btn-ghost:hover{background:var(--gray-50);border-color:var(--gray-300)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-purple{background:var(--purple);color:#fff}
+.btn-purple:hover{background:#6d28d9}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:#0f766e}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── FORMS ── */
+input,select,textarea{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-sm);color:var(--gray-900);padding:8px 12px;font-size:13px;width:100%;outline:none;transition:border .15s;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+label{display:block;margin-bottom:4px;font-size:12px;color:var(--gray-600);font-weight:600}
+.form-group{margin-bottom:14px}
+
+/* ── TABLE ── */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:10px 14px;font-size:11px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--gray-100);background:var(--gray-50)}
+td{padding:11px 14px;border-bottom:1px solid var(--gray-100);font-size:13px;color:var(--gray-700)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--gray-50)}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-success{background:#dcfce7;color:#16a34a}
+.badge-danger{background:#fee2e2;color:#dc2626}
+.badge-warning{background:#fef3c7;color:#d97706}
+.badge-info{background:#dbeafe;color:#2563eb}
+.badge-purple{background:#ede9fe;color:#7c3aed}
+.badge-gray{background:var(--gray-100);color:var(--gray-500)}
+.badge-teal{background:#ccfbf1;color:#0d9488}
+
+/* ── TABS ── */
+.tab-bar{display:flex;gap:2px;background:var(--gray-100);border-radius:8px;padding:3px;margin-bottom:20px}
+.tab{padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;color:var(--gray-500);transition:all .15s}
+.tab.active{background:#fff;color:var(--gray-900);font-weight:600;box-shadow:var(--shadow-sm)}
+
+/* ── DRAW BADGE ── */
+.draw-clock{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px;border:1px solid transparent}
+.draw-clock.open{background:#dcfce7;color:#16a34a;border-color:#bbf7d0}
+.draw-clock.closed{background:#fee2e2;color:#dc2626;border-color:#fecaca}
+.draw-clock.cutoff{background:#fef3c7;color:#d97706;border-color:#fde68a}
+.draw-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;backdrop-filter:blur(2px)}
+.modal{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+.modal-header-title{font-size:15px;font-weight:700;color:var(--gray-900)}
+.modal-body{padding:20px}
+.modal-footer{padding:12px 20px;border-top:1px solid var(--gray-100);display:flex;gap:8px;justify-content:flex-end;background:var(--gray-50);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+
+/* ── LOGIN ── */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eff6ff 0%,#f5f3ff 100%);padding:20px}
+.login-card{background:#fff;border:1px solid var(--gray-200);border-radius:20px;padding:36px;width:100%;max-width:380px;box-shadow:var(--shadow-lg)}
+.login-logo-wrap{text-align:center;margin-bottom:28px}
+.login-logo-icon{width:60px;height:60px;background:linear-gradient(135deg,#2563eb,#7c3aed);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;margin:0 auto 14px;box-shadow:0 4px 20px rgba(37,99,235,.35)}
+.login-title{font-size:22px;font-weight:800;color:var(--gray-900);letter-spacing:-.4px}
+.login-sub{font-size:12px;color:var(--gray-400);margin-top:4px}
+
+/* ── ALERTS ── */
+.alert{padding:10px 14px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.alert-danger{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.alert-success{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.alert-warning{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+
+/* ── TOGGLE ── */
+.toggle-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+.toggle{width:42px;height:24px;background:var(--gray-200);border-radius:12px;position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--primary)}
+.toggle-knob{width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on .toggle-knob{left:20px}
+
+/* ── NUM GRID ── */
+.num-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:12px}
+.num-btn{aspect-ratio:1;border-radius:6px;border:1px solid var(--gray-200);background:var(--gray-50);color:var(--gray-600);cursor:pointer;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.num-btn:hover{background:var(--primary-light);border-color:#93c5fd;color:var(--primary)}
+.num-btn.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* ── SECTION DIVIDER ── */
+.section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--gray-400);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--gray-100)}
+
+/* ── SCROLL TABLE ── */
+.scroll-table{overflow-x:auto;border-radius:var(--radius-sm)}
+
+/* ── MOBILE ── */
+.mobile-toggle{display:none;cursor:pointer;padding:7px;border-radius:var(--radius-sm);background:var(--gray-100);border:1px solid var(--gray-200);color:var(--gray-700)}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s ease}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .mobile-toggle{display:flex;align-items:center;justify-content:center}
+  .content{padding:16px}
+  .draw-clocks-wrap{display:none}
+}
+
+/* ── RECEIPT ── */
+.receipt-paper{background:#fff;padding:20px;border-radius:8px;font-family:monospace;font-size:12px;max-width:280px;margin:0 auto;border:1px dashed var(--gray-300);line-height:1.8}
+.receipt-header{text-align:center;margin-bottom:10px;border-bottom:1px dashed var(--gray-300);padding-bottom:10px}
+.receipt-row{display:flex;justify-content:space-between;padding:2px 0}
+.receipt-total{border-top:1px dashed var(--gray-300);margin-top:6px;padding-top:6px;font-weight:700}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:40px 20px;color:var(--gray-400)}
+.empty-icon{font-size:36px;margin-bottom:10px}
+.empty-text{font-size:13px}
+
+/* ── PROGRESS BAR ── */
+.progress-bar{background:var(--gray-100);border-radius:4px;height:8px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width .3s}
+
+select option{background:#fff;color:var(--gray-900)}
+@media print{
+  body{background:#fff}
+  .sidebar,.topbar,.btn,.modal-overlay,.mobile-toggle{display:none!important}
+  .main{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ── DB ──────────────────────────────────────────────────────
+const DB={
+  get(k){try{return JSON.parse(localStorage.getItem('ls_'+k)||'null')}catch{return null}},
+  set(k,v){localStorage.setItem('ls_'+k,JSON.stringify(v))},
+};
+function initDB(){
+  if(!DB.get('users')) DB.set('users',[
+    {id:'admin1',username:'admin',password:'admin123',role:'admin',name:'System Admin',created:Date.now()}
+  ]);
+  if(!DB.get('entries')) DB.set('entries',[]);
+  if(!DB.get('results')) DB.set('results',[]);
+  if(!DB.get('winners')) DB.set('winners',[]);
+}
+initDB();
+
+// ── DRAW CONFIG ──────────────────────────────────────────────
+const DRAW_CONFIG={
+  '2pm':{label:'2:00 PM',cutoff:'13:50',types:['2S2','2S3'],color:'#2563eb'},
+  '5pm':{label:'5:00 PM',cutoff:'16:50',types:['5S2','5S3'],color:'#7c3aed'},
+  '9pm':{label:'9:00 PM',cutoff:'20:50',types:['9L2','9S3','4D','P3'],color:'#d97706'}
+};
+const ALL_TYPES=['2S2','2S3','5S2','5S3','9L2','9S3','4D','P3'];
+const TYPE_DIGITS={'2S2':2,'2S3':3,'5S2':2,'5S3':3,'9L2':2,'9S3':3,'4D':4,'P3':3};
+
+function getDrawStatus(draw){
+  const now=new Date(),cur=now.getHours()*60+now.getMinutes();
+  const [ch,cm]=DRAW_CONFIG[draw].cutoff.split(':').map(Number);
+  const cutoffMin=ch*60+cm;
+  const drawMins={'2pm':14*60,'5pm':17*60,'9pm':21*60};
+  if(cur>=cutoffMin&&cur<drawMins[draw]) return 'cutoff';
+  if(cur>=drawMins[draw]&&cur<drawMins[draw]+30) return 'drawing';
+  return 'open';
+}
+
+// ── HELPERS ──────────────────────────────────────────────────
+function uid(){return Math.random().toString(36).slice(2,10)}
+function pad(n,l=2){return String(n).padStart(l,'0')}
+function fmtTime(ts){const d=new Date(ts);return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
+function fmtDate(ts){const d=new Date(ts);return `${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()}`}
+function num(n){return Number(n).toLocaleString()}
+function peso(n){return '₱'+Number(n).toLocaleString()}
+
+// ── STATE ────────────────────────────────────────────────────
+let S={
+  user:null,page:'dashboard',modal:null,sidebarOpen:false,
+  betSlip:[],currentDraw:'2pm',
+  genTab:'s2',selectedNums:[],genResult:'',s3Result:'',fdResult:'',p3Result:'',
+  smsEnabled:false,smsNumber:'',clockTimer:null,
+  summaryTab:'today'
+};
+
+// ── RENDER ───────────────────────────────────────────────────
+function render(){if(!S.user)return renderLogin();renderApp();}
+
+// ── LOGIN ────────────────────────────────────────────────────
+function renderLogin(){
+  document.getElementById('root').innerHTML=`
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo-wrap">
+        <div class="login-logo-icon">L</div>
+        <div class="login-title">LottoSys Pro</div>
+        <div class="login-sub">Lottery Management System</div>
+      </div>
+      <div id="login-err"></div>
+      <div class="form-group"><label>Username</label><input id="uname" placeholder="Enter username" autocomplete="username"/></div>
+      <div class="form-group" style="margin-bottom:20px"><label>Password</label><input id="pword" type="password" placeholder="Enter password" autocomplete="current-password"/></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;font-size:14px" onclick="doLogin()">Sign In</button>
+    </div>
+  </div>`;
+  document.getElementById('pword').onkeydown=e=>{if(e.key==='Enter')doLogin()};
+}
+function doLogin(){
+  const u=document.getElementById('uname').value.trim();
+  const p=document.getElementById('pword').value.trim();
+  const found=(DB.get('users')||[]).find(x=>x.username===u&&x.password===p);
+  if(found){S.user=found;S.page='dashboard';render();startClock();}
+  else document.getElementById('login-err').innerHTML=`<div class="alert alert-danger">⚠ Invalid username or password.</div>`;
+}
+function doLogout(){S.user=null;S.page='dashboard';if(S.clockTimer)clearInterval(S.clockTimer);render();}
+
+// ── CLOCK ────────────────────────────────────────────────────
+function startClock(){
+  if(S.clockTimer)clearInterval(S.clockTimer);
+  S.clockTimer=setInterval(()=>{
+    const el=document.getElementById('live-clock');
+    if(el)el.textContent=new Date().toLocaleTimeString();
+    updateDrawBadges();
+  },1000);
+}
+function updateDrawBadges(){
+  ['2pm','5pm','9pm'].forEach(d=>{
+    const el=document.getElementById('badge-'+d);if(!el)return;
+    const s=getDrawStatus(d);
+    el.className='draw-clock '+(s==='open'?'open':s==='cutoff'?'cutoff':'closed');
+    el.querySelector('.bs').textContent=s==='open'?'OPEN':s==='cutoff'?'CUTOFF':'DRAWING';
+  });
+}
+
+// ── APP SHELL ────────────────────────────────────────────────
+function getNavPages(role){
+  const all=[
+    {id:'dashboard',icon:'grid',label:'Dashboard',roles:['admin']},
+    {id:'summary',icon:'chart',label:'Sales Summary',roles:['admin','coordinator','teller']},
+    {id:'bet',icon:'ticket',label:'Place Bet',roles:['teller']},
+    {id:'entries',icon:'list',label:'My Sales',roles:['teller']},
+    {id:'coord-entries',icon:'list',label:'Teller Sales',roles:['coordinator']},
+    {id:'results',icon:'trophy',label:'Draw Results',roles:['admin','coordinator','teller']},
+    {id:'winners',icon:'star',label:'Winners',roles:['admin','coordinator']},
+    {id:'generate',icon:'eye',label:'Generate Numbers',roles:['admin']},
+    {id:'coordinators',icon:'users',label:'Coordinators',roles:['admin']},
+    {id:'tellers',icon:'user-plus',label:'Tellers',roles:['admin','coordinator']},
+    {id:'reports',icon:'bar',label:'Reports',roles:['admin']},
+  ];
+  return all.filter(p=>p.roles.includes(role));
+}
+function renderApp(){
+  const role=S.user.role;
+  const pages=getNavPages(role);
+  document.getElementById('root').innerHTML=`
+  <div class="app">
+    <div class="sidebar ${S.sidebarOpen?'open':''}" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">L</div>
+        <div><div class="logo-text">LottoSys Pro</div><div class="logo-sub">Management System</div></div>
+      </div>
+      <div class="sidebar-user">
+        <div class="sidebar-user-name">${S.user.name}</div>
+        <span class="role-badge role-${role}">${role}</span>
+      </div>
+      <div class="sidebar-nav">
+        ${pages.map(p=>`
+        <div class="nav-item ${S.page===p.id?'active':''}" onclick="navigate('${p.id}')">
+          ${navIcon(p.icon)}<span>${p.label}</span>
+        </div>`).join('')}
+      </div>
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="doLogout()">
+          ${navIcon('logout')} Sign Out
+        </button>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="mobile-toggle" onclick="toggleSidebar()">${navIcon('menu')}</button>
+          <span class="topbar-title">${getPageTitle()}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="draw-clocks-wrap" style="display:flex;gap:6px">
+            ${['2pm','5pm','9pm'].map(d=>`
+            <div class="draw-clock open" id="badge-${d}">
+              <div class="draw-dot"></div>
+              <span style="font-size:10px">${d.toUpperCase()}</span>
+              <span class="bs">OPEN</span>
+            </div>`).join('')}
+          </div>
+          <div style="font-size:12px;color:var(--gray-400);font-family:monospace;background:var(--gray-50);padding:4px 10px;border-radius:6px;border:1px solid var(--gray-200)" id="live-clock">${new Date().toLocaleTimeString()}</div>
+        </div>
+      </div>
+      <div class="content" id="main-content">${renderPage()}</div>
+    </div>
+    ${S.modal?renderModal():''}
+  </div>`;
+  startClock();
+}
+
+function getPageTitle(){
+  const t={dashboard:'Dashboard',summary:'Sales Summary',bet:'Place Bet',entries:'My Sales',
+    'coord-entries':'Teller Sales',results:'Draw Results',winners:'Winners',generate:'Generate Numbers',
+    coordinators:'Manage Coordinators',tellers:'Manage Tellers',reports:'Reports'};
+  return t[S.page]||'LottoSys Pro';
+}
+function navigate(p){S.page=p;S.sidebarOpen=false;renderApp();}
+function toggleSidebar(){S.sidebarOpen=!S.sidebarOpen;const s=document.getElementById('sidebar');if(s)s.classList.toggle('open',S.sidebarOpen);}
+
+// ── ICONS ────────────────────────────────────────────────────
+function navIcon(name){
+  const icons={
+    grid:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`,
+    chart:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>`,
+    ticket:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg>`,
+    list:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
+    trophy:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>`,
+    star:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+    eye:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    users:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+    'user-plus':`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="16" y1="11" x2="21" y2="11"/><line x1="18.5" y1="8.5" x2="18.5" y2="13.5"/></svg>`,
+    bar:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>`,
+    logout:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`,
+    menu:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
+  };
+  return icons[name]||'';
+}
+
+// ── PAGE ROUTER ───────────────────────────────────────────────
+function renderPage(){
+  switch(S.page){
+    case 'dashboard':     return renderDashboard();
+    case 'summary':       return renderSummaryPage();
+    case 'bet':           return renderBet();
+    case 'entries':       return renderMyEntries();
+    case 'coord-entries': return renderCoordEntries();
+    case 'results':       return renderResults();
+    case 'winners':       return renderWinners();
+    case 'generate':      return renderGenerate();
+    case 'coordinators':  return renderCoordinators();
+    case 'tellers':       return renderTellers();
+    case 'reports':       return renderReports();
+    default:              return renderDashboard();
+  }
+}
+
+// ── SUMMARY COMPONENT ─────────────────────────────────────────
+function buildSummary(entries){
+  // entries: filtered list
+  const totBet=entries.reduce((s,e)=>s+(e.amount||0),0);
+  const results=DB.get('results')||[];
+  const winners=DB.get('winners')||[];
+  // hits = prize payout for winning entries in this set
+  let totHits=0;
+  const byType={};
+  ALL_TYPES.forEach(t=>{byType[t]={bet:0,hits:0}});
+  entries.forEach(e=>{
+    byType[e.type]=byType[e.type]||{bet:0,hits:0};
+    byType[e.type].bet+=(e.amount||0);
+    // check if this entry is a winner
+    const won=winners.find(w=>w.id===e.id||(w.tellerId===e.tellerId&&w.draw===e.draw&&w.type===e.type&&w.number===e.number&&new Date(w.timestamp).toDateString()===new Date(e.timestamp).toDateString()));
+    if(won){byType[e.type].hits+=(won.prize||0);totHits+=(won.prize||0);}
+  });
+  return {totBet,totHits,totKabig:totBet-totHits,byType};
+}
+
+function renderSummaryCards(summary){
+  const {totBet,totHits,totKabig,byType}=summary;
+  const gameRows=Object.entries(byType).filter(([,v])=>v.bet>0);
+  return `
+  <div class="summary-grand">
+    <div class="summary-grand-title">🏆 Grand Total</div>
+    <div class="summary-cols">
+      <div><div class="summary-col-label">BET</div><div class="summary-col-val grand">${num(totBet)}</div></div>
+      <div><div class="summary-col-label">HITS</div><div class="summary-col-val grand" style="color:#fecaca">${num(totHits)}</div></div>
+      <div><div class="summary-col-label">KABIG/TAPAL</div><div class="summary-col-val grand" style="color:#ccfbf1">${num(totKabig)}</div></div>
+    </div>
+  </div>
+  ${gameRows.length?gameRows.map(([type,v])=>`
+  <div class="summary-game-card">
+    <div class="summary-game-title">${type}</div>
+    <div class="summary-game-cols">
+      <div><div class="sgc-label">BET</div><div class="sgc-val bet">${num(v.bet)}</div></div>
+      <div><div class="sgc-label">HITS</div><div class="sgc-val hits">${num(v.hits)}</div></div>
+      <div><div class="sgc-label">KABIG/TAPAL</div><div class="sgc-val kabig">${num(v.bet-v.hits)}</div></div>
+    </div>
+  </div>`).join(''):`
+  <div class="card">
+    <div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No entries yet for this period.</div></div>
+  </div>`}`;
+}
+
+// ── SUMMARY PAGE ──────────────────────────────────────────────
+function renderSummaryPage(){
+  const allEntries=DB.get('entries')||[];
+  const role=S.user.role;
+  const today=new Date().toDateString();
+  let filtered=allEntries;
+  if(role==='coordinator') filtered=allEntries.filter(e=>e.coordinatorId===S.user.id);
+  if(role==='teller') filtered=allEntries.filter(e=>e.tellerId===S.user.id);
+
+  // Draw filter
+  const drawFilter=`
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+    ${['all','2pm','5pm','9pm'].map(d=>`
+    <button class="btn ${(S.sumDraw||'all')===d?'btn-primary':'btn-ghost'} btn-sm" onclick="setSumDraw('${d}')">${d==='all'?'All Draws':DRAW_CONFIG[d].label}</button>`).join('')}
+    <button class="btn ${(S.sumDate||'today')==='today'?'btn-teal':'btn-ghost'} btn-sm" onclick="setSumDate('today')">Today</button>
+    <button class="btn ${(S.sumDate||'today')==='all'?'btn-teal':'btn-ghost'} btn-sm" onclick="setSumDate('all')">All Time</button>
+  </div>`;
+
+  let view=filtered;
+  if((S.sumDate||'today')==='today') view=view.filter(e=>new Date(e.timestamp).toDateString()===today);
+  if((S.sumDraw||'all')!=='all') view=view.filter(e=>e.draw===S.sumDraw);
+
+  const summary=buildSummary(view);
+
+  // Coordinator: show per-teller breakdown
+  let tellerBreakdown='';
+  if(role==='coordinator'||role==='admin'){
+    const users=DB.get('users')||[];
+    let tellers=users.filter(u=>u.role==='teller');
+    if(role==='coordinator') tellers=tellers.filter(t=>t.coordinatorId===S.user.id);
+    if(tellers.length){
+      tellerBreakdown=`
+      <div class="card" style="margin-top:16px">
+        <div class="card-header"><span class="card-title">Per Teller Breakdown</span></div>
+        <div class="scroll-table">
+          <table>
+            <thead><tr><th>Teller</th>${ALL_TYPES.map(t=>`<th>${t}</th>`).join('')}<th>Total Bet</th><th>Total Hits</th><th>Kabig</th></tr></thead>
+            <tbody>
+              ${tellers.map(t=>{
+                let te=view.filter(e=>e.tellerId===t.id);
+                const sm=buildSummary(te);
+                if(sm.totBet===0) return '';
+                return `<tr>
+                  <td style="font-weight:600;color:var(--primary)">${t.name}</td>
+                  ${ALL_TYPES.map(tp=>`<td style="font-size:12px">${sm.byType[tp]?num(sm.byType[tp].bet):'—'}</td>`).join('')}
+                  <td style="font-weight:700">${num(sm.totBet)}</td>
+                  <td style="color:var(--danger)">${num(sm.totHits)}</td>
+                  <td style="color:var(--teal);font-weight:700">${num(sm.totKabig)}</td>
+                </tr>`;
+              }).join('')||'<tr><td colspan="12" style="text-align:center;padding:20px;color:var(--gray-400)">No data</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+  }
+
+  return `<div>${drawFilter}${renderSummaryCards(summary)}${tellerBreakdown}</div>`;
+}
+function setSumDraw(d){S.sumDraw=d;renderApp();}
+function setSumDate(d){S.sumDate=d;renderApp();}
+
+// ── DASHBOARD (ADMIN ONLY) ────────────────────────────────────
+function renderDashboard(){
+  const entries=DB.get('entries')||[];
+  const users=DB.get('users')||[];
+  const results=DB.get('results')||[];
+  const today=new Date().toDateString();
+  const todayE=entries.filter(e=>new Date(e.timestamp).toDateString()===today);
+  const totalBet=todayE.reduce((s,e)=>s+(e.amount||0),0);
+  const coords=users.filter(u=>u.role==='coordinator');
+  const tellers=users.filter(u=>u.role==='teller');
+
+  return `
+  <div class="grid-4" style="margin-bottom:20px">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#dbeafe">${navIcon('list').replace('currentColor','#2563eb')}</div>
+      <div class="stat-val" style="color:var(--primary)">${num(todayE.length)}</div>
+      <div class="stat-label">Today's Entries</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#dcfce7">${navIcon('chart').replace('currentColor','#16a34a')}</div>
+      <div class="stat-val" style="color:var(--success)">${peso(totalBet)}</div>
+      <div class="stat-label">Today's Bets</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#ede9fe">${navIcon('users').replace('currentColor','#7c3aed')}</div>
+      <div class="stat-val" style="color:var(--purple)">${coords.length}</div>
+      <div class="stat-label">Coordinators</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#fef3c7">${navIcon('user-plus').replace('currentColor','#d97706')}</div>
+      <div class="stat-val" style="color:var(--warning)">${num(tellers.length)}</div>
+      <div class="stat-label">Tellers</div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:20px">
+    ${['2pm','5pm','9pm'].map(draw=>{
+      const cfg=DRAW_CONFIG[draw];
+      const dE=todayE.filter(e=>e.draw===draw);
+      const st=getDrawStatus(draw);
+      const colors={open:'var(--success)',cutoff:'var(--warning)',drawing:'var(--primary)'};
+      const bgColors={open:'#f0fdf4',cutoff:'#fffbeb',drawing:'#eff6ff'};
+      return `
+      <div class="card" style="border-left:4px solid ${colors[st]}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div style="font-weight:700;font-size:15px;color:var(--gray-900)">${cfg.label} Draw</div>
+          <span class="badge badge-${st==='open'?'success':st==='cutoff'?'warning':'info'}">${st.toUpperCase()}</span>
+        </div>
+        <div style="font-size:11px;color:var(--gray-400);margin-bottom:10px">Types: <strong style="color:var(--gray-700)">${cfg.types.join(', ')}</strong> · Cutoff: <strong style="color:var(--warning)">${cfg.cutoff}</strong></div>
+        <div style="font-size:28px;font-weight:800;color:var(--gray-900)">${num(dE.length)}</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:2px">${peso(dE.reduce((s,e)=>s+(e.amount||0),0))} total bets</div>
+      </div>`;
+    }).join('')}
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Recent Entries</span>
+        <button class="btn btn-ghost btn-sm" onclick="navigate('summary')">View Summary</button>
+      </div>
+      <div class="scroll-table">
+        <table>
+          <thead><tr><th>Time</th><th>Teller</th><th>Draw</th><th>Type</th><th>Number</th><th>Amt</th></tr></thead>
+          <tbody>
+            ${entries.slice(-10).reverse().map(e=>`
+            <tr>
+              <td style="color:var(--gray-400);font-size:12px">${fmtTime(e.timestamp)}</td>
+              <td style="color:var(--primary);font-weight:600">${e.tellerName||'?'}</td>
+              <td><span class="badge badge-info">${e.draw}</span></td>
+              <td><span class="badge badge-purple">${e.type}</span></td>
+              <td style="font-family:monospace;font-weight:700;font-size:16px;color:var(--gray-900)">${e.number}</td>
+              <td style="color:var(--success);font-weight:600">${peso(e.amount)}</td>
+            </tr>`).join('')||'<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No entries yet</div></div></td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Latest Results</span></div>
+      ${results.slice(-6).reverse().map(r=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--gray-100)">
+        <div>
+          <div style="font-size:11px;color:var(--gray-400)">${fmtDate(r.timestamp)} · ${r.draw}</div>
+          <div style="font-family:monospace;font-size:24px;font-weight:800;color:var(--gray-900);letter-spacing:4px">${r.number}</div>
+        </div>
+        <span class="badge badge-purple">${r.type}</span>
+      </div>`).join('')||'<div class="empty-state" style="padding:30px"><div class="empty-icon">🎰</div><div class="empty-text">No results posted yet</div></div>'}
+    </div>
+  </div>`;
+}
+
+// ── BET PAGE ──────────────────────────────────────────────────
+function renderBet(){
+  const draw=S.currentDraw;
+  const types=DRAW_CONFIG[draw].types;
+  const status=getDrawStatus(draw);
+  const locked=status!=='open';
+  return `
+  <div style="max-width:700px">
+    <div class="card" style="margin-bottom:16px">
+      <div class="section-title">Select Draw</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        ${['2pm','5pm','9pm'].map(d=>`
+        <button class="btn ${draw===d?'btn-primary':'btn-ghost'}" onclick="setDraw('${d}')">${DRAW_CONFIG[d].label}</button>`).join('')}
+      </div>
+      ${locked?`<div class="alert alert-warning">⚠ Betting is CLOSED — ${status==='cutoff'?'cutoff has passed':'draw is in progress'} for ${draw}.</div>`:''}
+      <div style="font-size:12px;color:var(--gray-400)">Types: <strong style="color:var(--gray-700)">${types.join(', ')}</strong> &nbsp;·&nbsp; Cutoff: <strong style="color:var(--warning)">${DRAW_CONFIG[draw].cutoff}</strong></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="section-title">Add Bet</div>
+      <div class="grid-3" style="margin-bottom:12px">
+        <div class="form-group" style="margin:0">
+          <label>Bet Type</label>
+          <select id="bet-type" onchange="updateNumHint()">${types.map(t=>`<option value="${t}">${t}</option>`).join('')}</select>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>Number <span id="num-hint" style="color:var(--warning);font-size:11px">(2 digits)</span></label>
+          <input id="bet-num" placeholder="e.g. 42" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')"/>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>Amount (₱)</label>
+          <input id="bet-amt" type="number" placeholder="10" min="1"/>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-success" onclick="addToBetSlip()" ${locked?'disabled':''}>+ Add to Slip</button>
+        <button class="btn btn-ghost" onclick="clearSlip()">Clear All</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-header">
+        <span class="card-title">Bet Slip <span style="color:var(--gray-400);font-weight:400">(${S.betSlip.length})</span></span>
+        <span style="font-weight:800;color:var(--success);font-size:15px">Total: ${peso(S.betSlip.reduce((s,b)=>s+b.amount,0))}</span>
+      </div>
+      ${S.betSlip.length?`
+      <div class="scroll-table">
+        <table>
+          <thead><tr><th>#</th><th>Type</th><th>Number</th><th>Amount</th><th></th></tr></thead>
+          <tbody>
+            ${S.betSlip.map((b,i)=>`
+            <tr>
+              <td style="color:var(--gray-400)">${i+1}</td>
+              <td><span class="badge badge-purple">${b.type}</span></td>
+              <td style="font-family:monospace;font-size:18px;font-weight:800;color:var(--gray-900)">${b.number}</td>
+              <td style="color:var(--success);font-weight:600">${peso(b.amount)}</td>
+              <td><button class="btn btn-ghost btn-sm" style="color:var(--danger)" onclick="removeFromSlip(${i})">✕</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="submitBets()" ${locked?'disabled':''}>Submit All Bets</button>
+        <button class="btn btn-ghost btn-sm" onclick="previewReceipt()">🖨 Preview Receipt</button>
+      </div>
+      `:`<div class="empty-state"><div class="empty-icon">🎫</div><div class="empty-text">No bets added yet</div></div>`}
+    </div>
+
+    <div class="card">
+      <div class="section-title">SMS Notification</div>
+      <div class="toggle-wrap" onclick="toggleSms()" style="margin-bottom:12px">
+        <div class="toggle ${S.smsEnabled?'on':''}" id="sms-toggle"><div class="toggle-knob"></div></div>
+        <span style="font-size:13px;color:var(--gray-600)">Send receipt via SMS</span>
+      </div>
+      ${S.smsEnabled?`
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input id="sms-number" placeholder="+63 9XX XXX XXXX" value="${S.smsNumber}" oninput="S.smsNumber=this.value"/>
+      </div>
+      <div style="font-size:11px;color:var(--gray-400)">Recipient will receive an SMS confirmation. (Requires Semaphore/Vonage integration in production.)</div>`:''}
+    </div>
+  </div>`;
+}
+
+function updateNumHint(){
+  const t=document.getElementById('bet-type').value;
+  const el=document.getElementById('num-hint');
+  if(el) el.textContent=`(${TYPE_DIGITS[t]||2} digits)`;
+}
+function setDraw(d){S.currentDraw=d;S.betSlip=[];renderApp();}
+function addToBetSlip(){
+  const type=document.getElementById('bet-type').value;
+  const num=document.getElementById('bet-num').value.trim();
+  const amt=parseFloat(document.getElementById('bet-amt').value)||0;
+  if(!num){alert('Enter a number');return;}
+  if(amt<=0){alert('Enter a valid amount');return;}
+  if(num.length!==(TYPE_DIGITS[type]||2)){alert(`${type} requires exactly ${TYPE_DIGITS[type]||2} digits`);return;}
+  S.betSlip.push({type,number:num,amount:amt});
+  document.getElementById('bet-num').value='';
+  document.getElementById('bet-amt').value='';
+  renderApp();
+}
+function removeFromSlip(i){S.betSlip.splice(i,1);renderApp();}
+function clearSlip(){S.betSlip=[];renderApp();}
+function toggleSms(){S.smsEnabled=!S.smsEnabled;renderApp();}
+function previewReceipt(){
+  if(!S.betSlip.length){alert('No bets to preview');return;}
+  S.modal={type:'receipt',receipt:{id:'PREVIEW',timestamp:Date.now(),draw:S.currentDraw,bets:S.betSlip,tellerName:S.user.name,total:S.betSlip.reduce((s,b)=>s+b.amount,0)}};
+  renderApp();
+}
+function submitBets(){
+  if(!S.betSlip.length){alert('No bets in slip');return;}
+  const entries=DB.get('entries')||[];
+  const receiptId=uid();
+  const receipt={id:receiptId,timestamp:Date.now(),draw:S.currentDraw,bets:[...S.betSlip],tellerName:S.user.name,total:S.betSlip.reduce((s,b)=>s+b.amount,0)};
+  S.betSlip.forEach(b=>{
+    entries.push({id:uid(),timestamp:Date.now(),draw:S.currentDraw,type:b.type,number:b.number,amount:b.amount,tellerId:S.user.id,tellerName:S.user.name,coordinatorId:S.user.coordinatorId||'',receiptId});
+  });
+  DB.set('entries',entries);
+  if(S.smsEnabled&&S.smsNumber) alert(`SMS would be sent to ${S.smsNumber}\nReceipt #: ${receiptId.toUpperCase()}`);
+  S.betSlip=[];
+  S.modal={type:'receipt',receipt};
+  renderApp();
+}
+
+// ── MY ENTRIES (TELLER) ──────────────────────────────────────
+function renderMyEntries(){
+  const entries=(DB.get('entries')||[]).filter(e=>e.tellerId===S.user.id).reverse();
+  return `
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">My Sales (${num(entries.length)})</span>
+      <button class="btn btn-primary btn-sm" onclick="navigate('summary')">View Summary</button>
+    </div>
+    <div class="scroll-table">${renderEntriesTable(entries)}</div>
+  </div>`;
+}
+
+// ── COORDINATOR ENTRIES ──────────────────────────────────────
+function renderCoordEntries(){
+  const entries=(DB.get('entries')||[]).filter(e=>e.coordinatorId===S.user.id).reverse();
+  return `
+  <div style="margin-bottom:16px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <select id="filter-teller" onchange="filterCoordEntries()" style="width:180px">
+        <option value="">All Tellers</option>
+        ${[...new Set(entries.map(e=>e.tellerName))].map(n=>`<option value="${n}">${n}</option>`).join('')}
+      </select>
+      <select id="filter-draw2" onchange="filterCoordEntries()" style="width:130px">
+        <option value="">All Draws</option>
+        <option>2pm</option><option>5pm</option><option>9pm</option>
+      </select>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><span class="card-title">Teller Sales (${num(entries.length)})</span></div>
+    <div class="scroll-table" id="coord-table">${renderEntriesTable(entries)}</div>
+  </div>`;
+}
+function filterCoordEntries(){
+  const teller=document.getElementById('filter-teller').value;
+  const draw=document.getElementById('filter-draw2').value;
+  let e=(DB.get('entries')||[]).filter(e=>e.coordinatorId===S.user.id).reverse();
+  if(teller) e=e.filter(x=>x.tellerName===teller);
+  if(draw) e=e.filter(x=>x.draw===draw);
+  document.getElementById('coord-table').innerHTML=renderEntriesTable(e);
+}
+
+function renderEntriesTable(list){
+  if(!list.length) return '<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">No entries found</div></div>';
+  const results=DB.get('results')||[];
+  return `<table>
+    <thead><tr><th>Date/Time</th><th>Receipt</th><th>Teller</th><th>Draw</th><th>Type</th><th>Number</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+    ${list.slice(0,300).map(e=>{
+      const won=results.find(r=>r.draw===e.draw&&r.type===e.type&&r.number===e.number&&new Date(r.timestamp).toDateString()===new Date(e.timestamp).toDateString());
+      return `<tr>
+        <td style="font-size:11px;color:var(--gray-400)">${fmtDate(e.timestamp)} ${fmtTime(e.timestamp)}</td>
+        <td style="font-family:monospace;font-size:11px;color:var(--gray-400)">${(e.receiptId||'').slice(0,8).toUpperCase()}</td>
+        <td style="color:var(--primary);font-weight:600">${e.tellerName}</td>
+        <td><span class="badge badge-info">${e.draw}</span></td>
+        <td><span class="badge badge-purple">${e.type}</span></td>
+        <td style="font-family:monospace;font-weight:800;font-size:17px;color:var(--gray-900)">${e.number}</td>
+        <td style="color:var(--success);font-weight:600">${peso(e.amount)}</td>
+        <td>${won?'<span class="badge badge-success">WINNER</span>':'<span class="badge badge-gray">Pending</span>'}</td>
+      </tr>`;
+    }).join('')}
+    </tbody>
+  </table>`;
+}
+
+// ── RESULTS ───────────────────────────────────────────────────
+function renderResults(){
+  const results=DB.get('results')||[];
+  const isAdmin=S.user.role==='admin';
+  return `
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Draw Results</span>
+      ${isAdmin?`<div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${['2pm','5pm','9pm'].map(d=>`<button class="btn btn-warning btn-sm" onclick="openPostResult('${d}')">Post ${d}</button>`).join('')}
+      </div>`:''}
+    </div>
+    <div class="scroll-table">
+      <table>
+        <thead><tr><th>Date</th><th>Draw</th><th>Type</th><th>Winning Number</th><th>Winners</th></tr></thead>
+        <tbody>
+          ${results.slice().reverse().map(r=>{
+            const winners=DB.get('winners')||[];
+            const cnt=winners.filter(w=>w.draw===r.draw&&w.type===r.type&&w.number===r.number&&new Date(w.winTimestamp||w.timestamp).toDateString()===new Date(r.timestamp).toDateString()).length;
+            return `<tr>
+              <td style="color:var(--gray-500)">${fmtDate(r.timestamp)}</td>
+              <td><span class="badge badge-info">${r.draw}</span></td>
+              <td><span class="badge badge-purple">${r.type}</span></td>
+              <td><span style="font-family:monospace;font-size:28px;font-weight:800;color:var(--gray-900);letter-spacing:6px">${r.number}</span></td>
+              <td>${cnt>0?`<span class="badge badge-success">🏆 ${cnt} winner${cnt>1?'s':''}</span>`:'<span class="badge badge-gray">No winners</span>'}</td>
+            </tr>`;
+          }).join('')||'<tr><td colspan="5"><div class="empty-state"><div class="empty-icon">🎰</div><div class="empty-text">No results posted yet</div></div></td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+function openPostResult(draw){S.modal={type:'post-result',draw};renderApp();}
+function saveResult(draw){
+  const type=document.getElementById('res-type').value;
+  const n=document.getElementById('res-num').value.trim();
+  if(!n){alert('Enter winning number');return;}
+  const results=DB.get('results')||[];
+  results.push({id:uid(),timestamp:Date.now(),draw,type,number:n});
+  DB.set('results',results);
+  computeWinners(draw,type,n);
+  S.modal=null;renderApp();
+}
+function computeWinners(draw,type,winNum){
+  const entries=DB.get('entries')||[];
+  const today=new Date().toDateString();
+  const winners=DB.get('winners')||[];
+  entries.filter(e=>new Date(e.timestamp).toDateString()===today&&e.draw===draw&&e.type===type&&e.number===winNum)
+    .forEach(e=>{winners.push({...e,winTimestamp:Date.now(),prize:e.amount*70,winNum});});
+  DB.set('winners',winners);
+}
+
+// ── WINNERS ───────────────────────────────────────────────────
+function renderWinners(){
+  const winners=DB.get('winners')||[];
+  const total=winners.reduce((s,w)=>s+(w.prize||0),0);
+  const uniqT=[...new Set(winners.map(w=>w.tellerName))].length;
+  return `
+  <div class="grid-3" style="margin-bottom:20px">
+    <div class="stat-card"><div class="stat-val" style="color:var(--warning)">${num(winners.length)}</div><div class="stat-label">Total Winners</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--danger)">${peso(total)}</div><div class="stat-label">Total Prizes</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--success)">${num(uniqT)}</div><div class="stat-label">Tellers w/ Winners</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:16px">Winner Records</div>
+    <div class="scroll-table">
+      <table>
+        <thead><tr><th>Date</th><th>Draw</th><th>Type</th><th>Number</th><th>Teller</th><th>Bet</th><th>Prize (×70)</th></tr></thead>
+        <tbody>
+          ${winners.slice().reverse().map(w=>`
+          <tr>
+            <td style="color:var(--gray-400)">${fmtDate(w.winTimestamp||w.timestamp)}</td>
+            <td><span class="badge badge-info">${w.draw}</span></td>
+            <td><span class="badge badge-purple">${w.type}</span></td>
+            <td style="font-family:monospace;font-size:20px;font-weight:800;color:var(--gray-900)">${w.number}</td>
+            <td style="color:var(--primary);font-weight:600">${w.tellerName}</td>
+            <td>${peso(w.amount)}</td>
+            <td style="color:var(--success);font-weight:700">${peso(w.prize||0)}</td>
+          </tr>`).join('')||'<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">🏆</div><div class="empty-text">No winners recorded yet</div></div></td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// ── GENERATE NUMBERS ─────────────────────────────────────────
+function renderGenerate(){
+  const t=S.genTab;
+  return `
+  <div class="tab-bar">
+    <div class="tab ${t==='s2'?'active':''}" onclick="setGenTab('s2')">2D (00–99)</div>
+    <div class="tab ${t==='s3'?'active':''}" onclick="setGenTab('s3')">3D Numbers</div>
+    <div class="tab ${t==='4d'?'active':''}" onclick="setGenTab('4d')">4D Numbers</div>
+    <div class="tab ${t==='p3'?'active':''}" onclick="setGenTab('p3')">P3 Numbers</div>
+  </div>
+  ${t==='s2'?`
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Generate 2D Numbers (00–99)</span>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="selectAllNums()">Select All</button>
+        <button class="btn btn-ghost btn-sm" onclick="clearNums()">Clear</button>
+        <button class="btn btn-primary btn-sm" onclick="generateSelected()">Generate Selected</button>
+      </div>
+    </div>
+    <div class="num-grid">
+      ${Array.from({length:100},(_,i)=>`<div class="num-btn ${(S.selectedNums||[]).includes(pad(i))?'selected':''}" onclick="toggleNum('${pad(i)}')">${pad(i)}</div>`).join('')}
+    </div>
+    <div style="font-size:12px;color:var(--gray-400);margin-bottom:12px">${(S.selectedNums||[]).length} numbers selected</div>
+    ${S.genResult?`<div style="padding:16px;background:var(--gray-50);border-radius:8px;border:1px solid var(--gray-200)">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Generated Numbers</div>
+      <div style="font-family:monospace;font-size:14px;color:var(--gray-900);line-height:2.2;word-break:break-all">${S.genResult}</div>
+    </div>`:''}`:''}
+  ${t==='s3'?`
+  <div class="card">
+    <div class="card-header"><span class="card-title">Generate 3D Numbers</span><button class="btn btn-primary btn-sm" onclick="genS3()">Generate</button></div>
+    <div class="grid-3" style="margin-bottom:12px">
+      <div class="form-group"><label>From</label><input id="s3-from" value="000" maxlength="3"/></div>
+      <div class="form-group"><label>To</label><input id="s3-to" value="999" maxlength="3"/></div>
+      <div class="form-group"><label>Random Count (blank = full range)</label><input id="s3-rand" type="number" placeholder="e.g. 20"/></div>
+    </div>
+    ${S.s3Result?`<div style="padding:16px;background:var(--gray-50);border-radius:8px;border:1px solid var(--gray-200);font-family:monospace;font-size:14px;color:var(--gray-900);line-height:2;word-break:break-all">${S.s3Result}</div>`:''}</div>`:''}
+  ${t==='4d'?`
+  <div class="card">
+    <div class="card-header"><span class="card-title">Generate 4D Numbers</span><button class="btn btn-primary btn-sm" onclick="gen4D()">Generate</button></div>
+    <div class="form-group" style="max-width:200px"><label>How many?</label><input id="fd-count" type="number" value="10" min="1" max="200"/></div>
+    ${S.fdResult?`<div style="padding:16px;background:var(--gray-50);border-radius:8px;border:1px solid var(--gray-200);font-family:monospace;font-size:14px;color:var(--gray-900);line-height:2;word-break:break-all">${S.fdResult}</div>`:''}</div>`:''}
+  ${t==='p3'?`
+  <div class="card">
+    <div class="card-header"><span class="card-title">Generate P3 Numbers</span><button class="btn btn-primary btn-sm" onclick="genP3()">Generate</button></div>
+    <div class="form-group" style="max-width:200px"><label>How many?</label><input id="p3-count" type="number" value="10" min="1" max="200"/></div>
+    ${S.p3Result?`<div style="padding:16px;background:var(--gray-50);border-radius:8px;border:1px solid var(--gray-200);font-family:monospace;font-size:14px;color:var(--gray-900);line-height:2;word-break:break-all">${S.p3Result}</div>`:''}</div>`:''}`;
+}
+function setGenTab(t){S.genTab=t;renderApp();}
+function toggleNum(n){if(!S.selectedNums)S.selectedNums=[];const i=S.selectedNums.indexOf(n);if(i>=0)S.selectedNums.splice(i,1);else S.selectedNums.push(n);renderApp();}
+function selectAllNums(){S.selectedNums=Array.from({length:100},(_,i)=>pad(i));renderApp();}
+function clearNums(){S.selectedNums=[];S.genResult='';renderApp();}
+function generateSelected(){if(!(S.selectedNums||[]).length){alert('Select at least one');return;}S.genResult=[...S.selectedNums].sort().join('  ');renderApp();}
+function genS3(){const from=parseInt(document.getElementById('s3-from').value)||0,to=parseInt(document.getElementById('s3-to').value)||999,rand=parseInt(document.getElementById('s3-rand').value)||0;let nums=[];if(rand>0){for(let i=0;i<rand;i++)nums.push(String(Math.floor(Math.random()*(to-from+1)+from)).padStart(3,'0'));}else{for(let i=from;i<=Math.min(to,999);i++)nums.push(String(i).padStart(3,'0'));}S.s3Result=nums.join('  ');renderApp();}
+function gen4D(){const cnt=parseInt(document.getElementById('fd-count').value)||10;S.fdResult=Array.from({length:cnt},()=>String(Math.floor(Math.random()*10000)).padStart(4,'0')).join('  ');renderApp();}
+function genP3(){const cnt=parseInt(document.getElementById('p3-count').value)||10;S.p3Result=Array.from({length:cnt},()=>String(Math.floor(Math.random()*1000)).padStart(3,'0')).join('  ');renderApp();}
+
+// ── COORDINATORS ─────────────────────────────────────────────
+function renderCoordinators(){
+  const users=DB.get('users')||[];
+  const coords=users.filter(u=>u.role==='coordinator');
+  return `
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Coordinators (${coords.length})</span>
+      <button class="btn btn-primary btn-sm" onclick="openModal('add-coordinator')">+ Add Coordinator</button>
+    </div>
+    <div class="scroll-table">
+      <table>
+        <thead><tr><th>Name</th><th>Username</th><th>Area</th><th>Created</th><th>Tellers</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${coords.map(c=>{
+            const cnt=users.filter(u=>u.role==='teller'&&u.coordinatorId===c.id).length;
+            return `<tr>
+              <td style="font-weight:700;color:var(--gray-900)">${c.name}</td>
+              <td style="font-family:monospace;color:var(--primary)">${c.username}</td>
+              <td style="color:var(--gray-500)">${c.area||'—'}</td>
+              <td style="font-size:11px;color:var(--gray-400)">${fmtDate(c.created)}</td>
+              <td><span class="badge badge-info">${cnt}</span></td>
+              <td><button class="btn btn-ghost btn-sm" onclick="openChangePassById('${c.id}')">Change PW</button></td>
+            </tr>`;
+          }).join('')||'<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">👥</div><div class="empty-text">No coordinators yet</div></div></td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// ── TELLERS ───────────────────────────────────────────────────
+function renderTellers(){
+  const users=DB.get('users')||[];
+  let tellers=users.filter(u=>u.role==='teller');
+  if(S.user.role==='coordinator') tellers=tellers.filter(t=>t.coordinatorId===S.user.id);
+  const coords=users.filter(u=>u.role==='coordinator');
+  return `
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Tellers (${num(tellers.length)})</span>
+      <button class="btn btn-primary btn-sm" onclick="openModal('add-teller')">+ Add Teller</button>
+    </div>
+    <div style="margin-bottom:12px">
+      <input id="teller-search" placeholder="Search by name or username…" oninput="searchTellers()"/>
+    </div>
+    <div class="scroll-table" id="tellers-table">${renderTellersTable(tellers,coords)}</div>
+  </div>`;
+}
+function renderTellersTable(tellers,coords){
+  if(!tellers.length) return '<div class="empty-state"><div class="empty-icon">👤</div><div class="empty-text">No tellers found</div></div>';
+  return `<table>
+    <thead><tr><th>Name</th><th>Username</th><th>Coordinator</th><th>Created</th><th>Actions</th></tr></thead>
+    <tbody>
+      ${tellers.slice(0,150).map(t=>{
+        const coord=coords.find(c=>c.id===t.coordinatorId);
+        return `<tr>
+          <td style="font-weight:700;color:var(--gray-900)">${t.name}</td>
+          <td style="font-family:monospace;color:var(--success)">${t.username}</td>
+          <td style="color:var(--purple)">${coord?coord.name:'—'}</td>
+          <td style="font-size:11px;color:var(--gray-400)">${fmtDate(t.created)}</td>
+          <td><button class="btn btn-ghost btn-sm" onclick="openChangePassById('${t.id}')">Change PW</button></td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  </table>${tellers.length>150?`<div style="padding:12px;color:var(--gray-400);font-size:12px">Showing 150 of ${num(tellers.length)}. Use search to filter.</div>`:''}`;
+}
+function searchTellers(){
+  const q=document.getElementById('teller-search').value.toLowerCase();
+  const users=DB.get('users')||[];
+  let t=users.filter(u=>u.role==='teller');
+  if(S.user.role==='coordinator') t=t.filter(x=>x.coordinatorId===S.user.id);
+  if(q) t=t.filter(x=>x.name.toLowerCase().includes(q)||x.username.toLowerCase().includes(q));
+  document.getElementById('tellers-table').innerHTML=renderTellersTable(t,users.filter(u=>u.role==='coordinator'));
+}
+
+// ── REPORTS (ADMIN) ──────────────────────────────────────────
+function renderReports(){
+  const entries=DB.get('entries')||[];
+  const today=new Date().toDateString();
+  const todayE=entries.filter(e=>new Date(e.timestamp).toDateString()===today);
+  const byDraw={'2pm':0,'5pm':0,'9pm':0};
+  const byType={};
+  ALL_TYPES.forEach(t=>{byType[t]=0;});
+  entries.forEach(e=>{if(byDraw[e.draw]!==undefined)byDraw[e.draw]+=(e.amount||0);if(byType[e.type]!==undefined)byType[e.type]+=(e.amount||0);});
+  const maxDraw=Math.max(...Object.values(byDraw),1);
+  const maxType=Math.max(...Object.values(byType),1);
+  return `
+  <div class="grid-4" style="margin-bottom:20px">
+    <div class="stat-card"><div class="stat-val" style="color:var(--primary)">${num(entries.length)}</div><div class="stat-label">Total Entries</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--success)">${peso(entries.reduce((s,e)=>s+(e.amount||0),0))}</div><div class="stat-label">Total Bets</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--warning)">${num(todayE.length)}</div><div class="stat-label">Today's Entries</div></div>
+    <div class="stat-card"><div class="stat-val" style="color:var(--purple)">${peso(todayE.reduce((s,e)=>s+(e.amount||0),0))}</div><div class="stat-label">Today's Bets</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px">Bets by Draw</div>
+      ${Object.entries(byDraw).map(([d,amt])=>`
+      <div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:600;color:var(--gray-700)">${d}</span>
+          <span style="font-size:12px;color:var(--success);font-weight:600">${peso(amt)}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="background:var(--primary);width:${Math.round((amt/maxDraw)*100)}%"></div></div>
+      </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px">Bets by Type</div>
+      ${Object.entries(byType).map(([t,amt])=>`
+      <div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:600;color:var(--gray-700)">${t}</span>
+          <span style="font-size:12px;color:var(--purple);font-weight:600">${peso(amt)}</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="background:var(--purple);width:${Math.round((amt/maxType)*100)}%"></div></div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ── MODALS ────────────────────────────────────────────────────
+function openModal(type){S.modal={type};renderApp();}
+function closeModal(e){if(e&&e.target!==e.currentTarget)return;S.modal=null;renderApp();}
+function openChangePassById(id){const u=(DB.get('users')||[]).find(x=>x.id===id);if(u){S.modal={type:'change-pass',user:u};renderApp();}}
+
+function renderModal(){
+  const m=S.modal;
+  if(m.type==='receipt'){
+    const r=m.receipt;
+    return `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header"><span class="modal-header-title">🎫 Ticket Receipt</span><button class="btn btn-ghost btn-sm" onclick="S.modal=null;renderApp()">✕</button></div>
+        <div class="modal-body">
+          <div class="receipt-paper">
+            <div class="receipt-header">
+              <div style="font-size:16px;font-weight:800">★ LOTTOSYS PRO ★</div>
+              <div style="font-size:10px;color:#999;margin-top:2px">Official Lottery Ticket</div>
+            </div>
+            <div class="receipt-row"><span>Receipt #:</span><span>${r.id.toString().toUpperCase().slice(0,8)}</span></div>
+            <div class="receipt-row"><span>Date:</span><span>${fmtDate(r.timestamp)}</span></div>
+            <div class="receipt-row"><span>Time:</span><span>${fmtTime(r.timestamp)}</span></div>
+            <div class="receipt-row"><span>Draw:</span><span>${r.draw.toUpperCase()}</span></div>
+            <div class="receipt-row"><span>Teller:</span><span>${r.tellerName}</span></div>
+            <div style="border-top:1px dashed #ccc;border-bottom:1px dashed #ccc;padding:6px 0;margin:6px 0">
+              <div style="font-weight:800;margin-bottom:4px">BETS:</div>
+              ${r.bets.map(b=>`<div class="receipt-row"><span>${b.type} — ${b.number}</span><span>₱${b.amount}</span></div>`).join('')}
+            </div>
+            <div class="receipt-row receipt-total"><span>TOTAL</span><span>₱${r.total}</span></div>
+            <div style="text-align:center;margin-top:10px;font-size:10px;color:#999">Good luck! 🍀</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 Print</button>
+          <button class="btn btn-ghost btn-sm" onclick="S.modal=null;renderApp()">Close</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  if(m.type==='add-coordinator'){
+    return `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header"><span class="modal-header-title">Create Coordinator</span><button class="btn btn-ghost btn-sm" onclick="S.modal=null;renderApp()">✕</button></div>
+        <div class="modal-body">
+          <div id="coord-err"></div>
+          <div class="form-group"><label>Full Name</label><input id="c-name" placeholder="Full name"/></div>
+          <div class="form-group"><label>Username</label><input id="c-user" placeholder="username"/></div>
+          <div class="form-group"><label>Password</label><input id="c-pass" type="password" placeholder="password"/></div>
+          <div class="form-group"><label>Area / Region</label><input id="c-area" placeholder="Area assigned"/></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" onclick="saveCoordinator()">Create</button>
+          <button class="btn btn-ghost" onclick="S.modal=null;renderApp()">Cancel</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  if(m.type==='add-teller'){
+    const users=DB.get('users')||[];
+    const coords=users.filter(u=>u.role==='coordinator');
+    return `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header"><span class="modal-header-title">Create Teller</span><button class="btn btn-ghost btn-sm" onclick="S.modal=null;renderApp()">✕</button></div>
+        <div class="modal-body">
+          <div id="teller-err"></div>
+          <div class="form-group"><label>Full Name</label><input id="t-name" placeholder="Full name"/></div>
+          <div class="form-group"><label>Username</label><input id="t-user" placeholder="username"/></div>
+          <div class="form-group"><label>Password</label><input id="t-pass" type="password" placeholder="password"/></div>
+          ${S.user.role==='admin'
+            ?`<div class="form-group"><label>Coordinator</label><select id="t-coord"><option value="">-- Select --</option>${coords.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select></div>`
+            :`<input type="hidden" id="t-coord" value="${S.user.id}"/>`}
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" onclick="saveTeller()">Create</button>
+          <button class="btn btn-ghost" onclick="S.modal=null;renderApp()">Cancel</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  if(m.type==='change-pass'){
+    return `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header"><span class="modal-header-title">Change Password</span><button class="btn btn-ghost btn-sm" onclick="S.modal=null;renderApp()">✕</button></div>
+        <div class="modal-body">
+          <div id="pass-err"></div>
+          <div style="margin-bottom:14px;padding:10px;background:var(--gray-50);border-radius:6px;font-size:13px;color:var(--gray-600)">Changing password for: <strong style="color:var(--gray-900)">${m.user.name}</strong></div>
+          <div class="form-group"><label>New Password</label><input id="new-pass" type="password" placeholder="New password"/></div>
+          <div class="form-group"><label>Confirm Password</label><input id="conf-pass" type="password" placeholder="Confirm password"/></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" onclick="doChangePass()">Save Password</button>
+          <button class="btn btn-ghost" onclick="S.modal=null;renderApp()">Cancel</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  if(m.type==='post-result'){
+    const types=DRAW_CONFIG[m.draw].types;
+    return `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header"><span class="modal-header-title">Post ${m.draw.toUpperCase()} Result</span><button class="btn btn-ghost btn-sm" onclick="S.modal=null;renderApp()">✕</button></div>
+        <div class="modal-body">
+          <div class="form-group"><label>Bet Type</label><select id="res-type">${types.map(t=>`<option value="${t}">${t}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Winning Number</label><input id="res-num" placeholder="Enter winning number" maxlength="4"/></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-warning" onclick="saveResult('${m.draw}')">Post Result</button>
+          <button class="btn btn-ghost" onclick="S.modal=null;renderApp()">Cancel</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  return '';
+}
+
+// ── SAVE ACTIONS ──────────────────────────────────────────────
+function saveCoordinator(){
+  const name=document.getElementById('c-name').value.trim(),user=document.getElementById('c-user').value.trim(),pass=document.getElementById('c-pass').value.trim(),area=document.getElementById('c-area').value.trim();
+  if(!name||!user||!pass){document.getElementById('coord-err').innerHTML='<div class="alert alert-danger">All fields required</div>';return;}
+  const users=DB.get('users')||[];
+  if(users.find(u=>u.username===user)){document.getElementById('coord-err').innerHTML='<div class="alert alert-danger">Username already taken</div>';return;}
+  users.push({id:uid(),username:user,password:pass,role:'coordinator',name,area,created:Date.now()});
+  DB.set('users',users);S.modal=null;renderApp();
+}
+function saveTeller(){
+  const name=document.getElementById('t-name').value.trim(),user=document.getElementById('t-user').value.trim(),pass=document.getElementById('t-pass').value.trim(),coord=document.getElementById('t-coord').value;
+  if(!name||!user||!pass){document.getElementById('teller-err').innerHTML='<div class="alert alert-danger">All fields required</div>';return;}
+  const users=DB.get('users')||[];
+  if(users.find(u=>u.username===user)){document.getElementById('teller-err').innerHTML='<div class="alert alert-danger">Username already taken</div>';return;}
+  users.push({id:uid(),username:user,password:pass,role:'teller',name,coordinatorId:coord,created:Date.now()});
+  DB.set('users',users);S.modal=null;renderApp();
+}
+function doChangePass(){
+  const np=document.getElementById('new-pass').value,cp=document.getElementById('conf-pass').value;
+  if(np!==cp){document.getElementById('pass-err').innerHTML='<div class="alert alert-danger">Passwords do not match</div>';return;}
+  if(np.length<4){document.getElementById('pass-err').innerHTML='<div class="alert alert-danger">Minimum 4 characters</div>';return;}
+  const users=DB.get('users')||[];const idx=users.findIndex(u=>u.id===S.modal.user.id);
+  if(idx>=0){users[idx].password=np;DB.set('users',users);}
+  S.modal=null;renderApp();
+}
+
+// ── BOOT ─────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
